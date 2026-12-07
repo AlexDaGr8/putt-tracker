@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173e33">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Putt Tracker">
+  <title>Log a round | Putt Tracker</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="round-data.js" defer></script>
+  <script src="round.js" defer></script>
+  <script src="pwa.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <p class="eyebrow">Your golf journal</p>
+      <h1>Log a round</h1>
+      <p>Record your putts one hole at a time.</p>
+    </header>
+    <section class="panel" aria-labelledby="scorecard-title">
+      <h2 id="scorecard-title">Round scorecard</h2>
+      <p class="muted" id="putts-per-hole-help">Set one total putt count for every hole, then enter how many you made on each hole.</p>
+      <form id="scorecard">
+        <div class="fields">
+          <label>Round date <input name="date" type="date" required></label>
+          <label>Round time <input name="time" type="time" required></label>
+          <label>Number of holes <input name="holeCount" type="number" inputmode="numeric" min="1" max="18" step="1" value="9" required></label>
+          <label>Total putts per hole <input name="puttsPerHole" type="number" inputmode="numeric" min="0" step="1" value="2" aria-describedby="putts-per-hole-help" required></label>
+        </div>
+        <div id="holes" class="hole-grid"></div>
+        <p id="scorecard-status" class="form-status" role="status"></p>
+        <button type="submit" disabled>Finish round</button>
+      </form>
+      <noscript><p>Enable JavaScript to fill out and save your scorecard.</p></noscript>
+    </section>
+    <p><a href="index.html">Cancel and return home</a></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173e33">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Putt Tracker">
+  <title>Putt Tracker</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="round-data.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="pwa.js" defer></script>
+</head>
+<body>
+  <main class="dashboard">
+    <header class="hero">
+      <p class="eyebrow">Your golf journal</p>
+      <h1>Putt Tracker</h1>
+      <p>Log each round and see how many putts you made and what percentage went in.</p>
+      <p class="hero-back"><a href="https://alexdagr8.com/">Back to alexdagr8.com</a></p>
+    </header>
+
+    <p id="status" class="form-status" role="status"></p>
+    <noscript><p>Enable JavaScript to log rounds, see your totals, and track your goal.</p></noscript>
+
+    <section class="panel" aria-labelledby="calendar-title">
+      <h2 id="calendar-title">Goal calendar</h2>
+      <div class="calendar-controls">
+        <button id="previous-month" type="button" aria-label="Previous month">Prev</button>
+        <h3 id="calendar-month" aria-live="polite"></h3>
+        <button id="next-month" type="button" aria-label="Next month">Next</button>
+      </div>
+      <p id="calendar-summary" class="muted" role="status"></p>
+      <ul class="calendar-legend" aria-label="Daily goal progress colors">
+        <li class="goal-exceeded">+ Putts over goal</li>
+        <li class="goal-met">&#10003; Goal met</li>
+        <li class="goal-close">75&ndash;99%</li>
+        <li class="goal-halfway">50&ndash;74%</li>
+        <li class="goal-below-half">Under 50%</li>
+        <li>&ndash; No goal recorded</li>
+      </ul>
+      <p class="muted">Weekly totals cover Monday through Sunday, even across months.</p>
+      <table class="calendar" aria-labelledby="calendar-month">
+        <thead>
+          <tr>
+            <th scope="col">Mon</th><th scope="col">Tue</th><th scope="col">Wed</th>
+            <th scope="col">Thu</th><th scope="col">Fri</th><th scope="col">Sat</th>
+            <th scope="col">Sun</th><th scope="col">Week</th>
+          </tr>
+        </thead>
+        <tbody id="calendar-days"></tbody>
+      </table>
+
+      <div class="goal">
+        <h3>Daily putting goal</h3>
+        <p id="goal-summary" class="muted" role="status">Set a target to start tracking your progress.</p>
+        <progress id="goal-progress" aria-label="Today's putting goal progress" value="0" hidden></progress>
+        <form id="goal-form" class="goal-form">
+          <label>Putts to make per day
+            <input name="target" type="number" inputmode="numeric" min="1" step="1" required>
+          </label>
+          <button type="submit">Save goal</button>
+        </form>
+        <p id="goal-status" class="form-status" role="status"></p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="history-title">
+      <h2 id="history-title">Round history</h2>
+      <p id="empty" class="muted">No rounds logged yet.</p>
+      <ul id="history" class="history"></ul>
+    </section>
+
+    <footer>Rounds and your daily goal are stored in this browser, not synced across devices.</footer>
+  </main>
+  <div class="round-action">
+    <a id="start-round" class="button-link" href="round.html">Log a round</a>
+  </div>
+</body>
+</html>
