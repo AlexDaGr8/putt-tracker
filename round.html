@@ -9,6 +9,7 @@
   <title>Log a round | Putt Tracker</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="styles.css">
   <script src="round-data.js" defer></script>
   <script src="round.js" defer></script>
@@ -20,6 +21,13 @@
       <p class="eyebrow">Your golf journal</p>
       <h1>Log a round</h1>
       <p>Record your putts one hole at a time.</p>
+      <label class="theme-picker">Theme
+        <select id="theme-picker" aria-label="Color theme">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+          <option value="system">System</option>
+        </select>
+      </label>
     </header>
     <section class="panel" aria-labelledby="scorecard-title">
       <h2 id="scorecard-title">Round scorecard</h2>

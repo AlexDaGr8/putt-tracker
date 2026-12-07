@@ -1,11 +1,57 @@
 :root {
   color-scheme: light;
   font-family: system-ui, sans-serif;
-  color: #182b23;
-  background: #f1f4ee;
+  color: var(--text);
+  background: var(--page);
+  --page: #f1f4ee;
+  --surface: #fff;
+  --text: #182b23;
   --green: #173e33;
+  --green-hover: #235744;
   --muted: #516257;
   --border: #d8e2d7;
+  --input-border: #879a8a;
+  --danger: #97432b;
+  --focus: #39814e;
+  --subtle-surface: #f1f5ef;
+  --button-surface: #fff;
+  --button-hover: #f8f1ec;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #111a16;
+  --surface: #1b2821;
+  --text: #e6efe8;
+  --green: #286d50;
+  --green-hover: #347d5e;
+  --muted: #a8b8ac;
+  --border: #35483c;
+  --input-border: #607666;
+  --danger: #f0a18a;
+  --focus: #8acb9d;
+  --subtle-surface: #24352b;
+  --button-surface: #1b2821;
+  --button-hover: #293a30;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] {
+    color-scheme: dark;
+    --page: #111a16;
+    --surface: #1b2821;
+    --text: #e6efe8;
+    --green: #286d50;
+    --green-hover: #347d5e;
+    --muted: #a8b8ac;
+    --border: #35483c;
+    --input-border: #607666;
+    --danger: #f0a18a;
+    --focus: #8acb9d;
+    --subtle-surface: #24352b;
+    --button-surface: #1b2821;
+    --button-hover: #293a30;
+  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -36,6 +82,8 @@ h3 { font-size: 1rem; }
 .hero-back { margin-top: 0.75rem; }
 .hero-back a { color: inherit; text-underline-offset: 0.2em; }
 .hero-back a:focus-visible { outline-color: currentColor; }
+.theme-picker { display: flex; align-items: center; gap: 0.6rem; width: fit-content; margin-top: 1rem; }
+.theme-picker select { width: auto; min-width: 8rem; }
 .eyebrow { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
 .muted, footer { color: var(--muted); }
 .muted { margin-top: 0.35rem; }
@@ -52,23 +100,24 @@ h3 { font-size: 1rem; }
   padding: 1.2rem;
   border: 1px solid var(--border);
   border-radius: 1rem;
-  background: #fff;
+  background: var(--surface);
 }
 
 label { display: grid; gap: 0.35rem; font-weight: 600; }
 
-input, button, .button-link {
+input, select, button, .button-link {
   min-height: 2.75rem;
   border-radius: 0.55rem;
   font: inherit;
 }
 
-input {
+input, select {
   width: 100%;
   min-width: 0;
   padding: 0.5rem 0.65rem;
-  border: 1px solid #879a8a;
-  color: inherit;
+  border: 1px solid var(--input-border);
+  color: var(--text);
+  background: var(--surface);
 }
 
 button, .button-link {
@@ -80,7 +129,7 @@ button, .button-link {
   cursor: pointer;
 }
 
-button:hover, .button-link:hover { background: #235744; }
+button:hover, .button-link:hover { background: var(--green-hover); }
 .button-link { display: inline-flex; align-items: center; text-decoration: none; }
 .dashboard {
   --dashboard-gutter: clamp(1rem, 4vw, 2.5rem);
@@ -99,16 +148,16 @@ button:hover, .button-link:hover { background: #235744; }
   padding: 0.75rem max(1rem, env(safe-area-inset-right))
     calc(0.75rem + env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
   border-top: 1px solid var(--border);
-  background: #f1f4ee;
+  background: var(--page);
 }
 
 .round-action .button-link { justify-content: center; width: min(100%, 28rem); }
 .dashboard > #status:empty { position: absolute; }
 button:disabled { opacity: 0.6; cursor: not-allowed; }
-:focus-visible { outline: 3px solid #39814e; outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 form > button { margin-top: 1rem; }
 .form-status:not(:empty) { margin-top: 0.75rem; }
-.form-status[data-error] { color: #97432b; }
+.form-status[data-error] { color: var(--danger); }
 
 .goal { border-top: 1px solid var(--border); margin-top: 0.75rem; padding-top: 0.75rem; }
 .goal-form {
@@ -138,7 +187,7 @@ form > button { margin-top: 1rem; }
 .calendar .goal-close, .calendar-legend .goal-close { color: #553900; background: #fff0bd; }
 .calendar .goal-halfway, .calendar-legend .goal-halfway { color: #622e0b; background: #ffdfc8; }
 .calendar .goal-below-half, .calendar-legend .goal-below-half { color: #752b2b; background: #fae0e0; }
-.calendar .week-total { background: #f1f5ef; }
+.calendar .week-total { background: var(--subtle-surface); }
 
 .history { list-style: none; padding: 0; margin: 0; }
 .history > li {
@@ -157,8 +206,8 @@ form > button { margin-top: 1rem; }
 .history details { margin-top: 0.5rem; }
 .history summary { cursor: pointer; }
 .history ol { margin: 0.5rem 0 0; padding-inline-start: 1.5rem; }
-.history button { color: #97432b; background: #fff; border-color: var(--border); }
-.history button:hover { background: #f8f1ec; }
+.history button { color: var(--danger); background: var(--button-surface); border-color: var(--border); }
+.history button:hover { background: var(--button-hover); }
 footer { font-size: 0.85rem; text-align: center; }
 
 .hole-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-top: 1rem; }

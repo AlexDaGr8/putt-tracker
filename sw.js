@@ -1,11 +1,12 @@
 'use strict';
 
 const cachePrefix = `putt-tracker:${self.registration.scope}:`;
-const cacheName = `${cachePrefix}v9`;
+const cacheName = `${cachePrefix}v12`;
 const appFiles = [
   'index.html',
   'round.html',
   'styles.css',
+  'theme.js',
   'app.js',
   'round-data.js',
   'round.js',
@@ -18,14 +19,17 @@ const homeURL = new URL('index.html', scope).href;
 
 self.addEventListener('install', (event) => {
   const requests = [...appURLs].map((url) => new Request(url, { cache: 'reload' }));
-  event.waitUntil(caches.open(cacheName).then((cache) => cache.addAll(requests)));
+  event.waitUntil(caches.open(cacheName).then((cache) => cache.addAll(requests)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(caches.keys().then((keys) => Promise.all(
+  event.waitUntil(Promise.all([
+    self.clients.claim(),
+    caches.keys().then((keys) => Promise.all(
     keys.filter((key) => key.startsWith(cachePrefix) && key !== cacheName)
       .map((key) => caches.delete(key)),
-  )));
+    )),
+  ]));
 });
 
 self.addEventListener('fetch', (event) => {

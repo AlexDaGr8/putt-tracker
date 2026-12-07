@@ -10,6 +10,16 @@ const scorecardStatus = document.querySelector('#scorecard-status');
 const finishButton = scorecard.querySelector('button');
 const holeFields = [];
 
+const roundDefaults = new URLSearchParams(location.search);
+if (roundDefaults.has('holes')) {
+  const count = Number(roundDefaults.get('holes'));
+  if (Number.isSafeInteger(count) && count >= 1 && count <= maxHoles) holeCount.value = String(count);
+}
+if (roundDefaults.has('putts')) {
+  const total = Number(roundDefaults.get('putts'));
+  if (isCount(total)) puttsPerHole.value = String(total);
+}
+
 function updateHoles() {
   const count = holeCount.valueAsNumber;
   if (!holeCount.validity.valid) return;

@@ -26,6 +26,7 @@ let goals = [];
 let goalsAvailable = true;
 let viewedMonth = null;
 let nextDayTimer;
+let statusTimer;
 
 function loadRound(round) {
   if (round && !Object.hasOwn(round, 'total') && isCount(round.made) && isCount(round.missed)) {
@@ -39,9 +40,23 @@ function loadRound(round) {
   return round;
 }
 
-function showStatus(message, isError = false, element = status) {
+function showStatus(message, isError = false, element = status, duration = 0) {
+  if (element === status) clearTimeout(statusTimer);
   element.toggleAttribute('data-error', isError);
   element.textContent = message;
+  if (element === status && duration > 0) {
+    statusTimer = setTimeout(() => showStatus(''), duration);
+  }
+}
+
+function updateRoundDefaults() {
+  const url = new URL('round.html', location.href);
+  const lastRound = rounds.at(-1);
+  if (lastRound?.holes?.length) {
+    url.searchParams.set('holes', String(lastRound.holes.length));
+    url.searchParams.set('putts', String(lastRound.holes[0].total));
+  }
+  startRound.href = url.href;
 }
 
 function formatMadePercent(made, total) {
@@ -243,6 +258,7 @@ function saveRounds(nextRounds) {
     return false;
   }
   rounds = nextRounds;
+  updateRoundDefaults();
   return true;
 }
 
@@ -261,7 +277,7 @@ function saveFinishedRound() {
   }
   if (saveRounds([...rounds, round])) {
     window.history.replaceState(null, '', location.href.split('#')[0]);
-    showStatus('Round saved.');
+    showStatus('Round saved.', false, status, 2000);
   }
 }
 
@@ -301,6 +317,7 @@ try {
   roundsAvailable = false;
 }
 saveFinishedRound();
+updateRoundDefaults();
 if (roundsAvailable) renderHistory();
 
 try {
