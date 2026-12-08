@@ -50,6 +50,13 @@
           <button type="submit">Save defaults</button>
           <p id="defaults-status" class="form-status" role="status"></p>
         </form>
+        <form id="goal-form" class="goal-form">
+          <label>Putts to make per day
+            <input name="target" type="number" inputmode="numeric" min="1" step="1" required>
+          </label>
+          <p id="goal-status" role="status"></p>
+          <button type="submit">Save goal</button>
+        </form>
       </div>
     </details>
 
@@ -88,13 +95,6 @@
         <h3>Daily putting goal</h3>
         <p id="goal-summary" class="muted" role="status">Set a target to start tracking your progress.</p>
         <progress id="goal-progress" aria-label="Today's putting goal progress" value="0" hidden></progress>
-        <form id="goal-form" class="goal-form">
-          <label>Putts to make per day
-            <input name="target" type="number" inputmode="numeric" min="1" step="1" required>
-          </label>
-          <button type="submit">Save goal</button>
-        </form>
-        <p id="goal-status" class="form-status" role="status"></p>
       </div>
     </section>
 

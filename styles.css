@@ -178,11 +178,10 @@ form > button { margin-top: 1rem; }
 
 .goal { border-top: 1px solid var(--border); margin-top: 0.75rem; padding-top: 0.75rem; }
 .goal-form {
-  display: flex;
-  flex-wrap: wrap;
   align-items: end;
-  gap: 0.75rem;
-  margin-top: 0.5rem;
+  margin-top: 0.5rem !important;
+  padding: 0.85rem 0 0;
+  border-top: 1px solid var(--border);
 }
 
 .goal-form > button { margin-top: 0; }

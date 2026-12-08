@@ -6,7 +6,7 @@ const roundDefaultsStorageKey = 'putt-tracker-round-defaults';
 const startRound = document.querySelector('#start-round');
 const roundHistory = document.querySelector('#history');
 const empty = document.querySelector('#empty');
-const status = document.querySelector('#status');
+const statusElem = document.querySelector('#status');
 const goalForm = document.querySelector('#goal-form');
 const goalInput = goalForm.elements.namedItem('target');
 const goalSummary = document.querySelector('#goal-summary');
@@ -42,12 +42,12 @@ function loadRound(round) {
   return round;
 }
 
-function showStatus(message, isError = false, element = status, duration = 0) {
-  if (element === status) clearTimeout(statusTimer);
+function showStatus(message, isError = false, element = statusElem, duration = 0) {
+  if (element === statusElem) clearTimeout(statusTimer);
   element.toggleAttribute('data-error', isError);
   element.textContent = message;
-  if (element === status && duration > 0) {
-    statusTimer = setTimeout(() => showStatus(''), duration);
+  if (duration > 0) {
+    statusTimer = setTimeout(() => showStatus('', isError, element), duration);
   }
 }
 
@@ -317,7 +317,7 @@ goalForm.addEventListener('submit', (event) => {
   event.preventDefault();
   const target = goalInput.valueAsNumber;
   if (!isCount(target) || target === 0) {
-    showStatus('Enter a positive whole number for your daily goal.', true, goalStatus);
+    showStatus('Enter a positive whole number for your daily goal.', true, goalStatus, 2000);
     return;
   }
   const date = dateKey(new Date());
@@ -327,12 +327,12 @@ goalForm.addEventListener('submit', (event) => {
     localStorage.setItem(goalStorageKey, JSON.stringify(nextGoals));
   } catch (error) {
     console.error('Could not save daily goal:', error);
-    showStatus('Could not save your goal. Check that browser storage is available and try again.', true, goalStatus);
+    showStatus('Could not save your goal. Check that browser storage is available and try again.', true, goalStatus, 2000);
     return;
   }
   goals = nextGoals;
   refreshForToday();
-  showStatus('Daily goal saved.', false, goalStatus);
+  showStatus('Daily goal saved.', false, goalStatus, 2000);
 });
 
 function loadRoundDefaults() {
