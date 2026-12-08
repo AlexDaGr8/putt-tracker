@@ -17,15 +17,20 @@ function isRoundTime(value) {
   return typeof value === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(value);
 }
 
+function isRoundDistance(value) {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0;
+}
+
 function isRound(round) {
   if (!round || typeof round.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(round.date)) return false;
   const date = new Date(`${round.date}T12:00:00`);
   return dateKey(date) === round.date && isCount(round.total)
     && isCount(round.made) && round.made <= round.total
-    && (round.time === undefined || isRoundTime(round.time));
+    && (round.time === undefined || isRoundTime(round.time))
+    && isRoundDistance(round.distance);
 }
 
-function scoreRound(date, holes, time) {
+function scoreRound(date, holes, time, distance) {
   if (!Array.isArray(holes) || holes.length < 1 || holes.length > maxHoles) {
     throw new Error('Choose between 1 and 18 holes.');
   }
@@ -42,6 +47,10 @@ function scoreRound(date, holes, time) {
   if (time !== undefined) {
     if (!isRoundTime(time)) throw new Error('Enter a valid round time.');
     round.time = time;
+  }
+  if (distance !== undefined) {
+    if (!isRoundDistance(distance)) throw new Error('Enter a valid nonnegative putt distance in feet.');
+    round.distance = distance;
   }
   if (!isRound(round)) {
     throw new Error('Enter a valid date and keep your round totals within the supported range.');

@@ -206,8 +206,11 @@ form > button { margin-top: 1rem; }
 .history details { margin-top: 0.5rem; }
 .history summary { cursor: pointer; }
 .history ol { margin: 0.5rem 0 0; padding-inline-start: 1.5rem; }
-.history button { color: var(--danger); background: var(--button-surface); border-color: var(--border); }
-.history button:hover { background: var(--button-hover); }
+.history-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.history-actions .button-link { color: var(--text); background: var(--button-surface); border: 1px solid var(--border); }
+.history-actions .button-link:hover { background: var(--button-hover); }
+.history-actions button { color: var(--danger); background: var(--button-surface); border-color: var(--border); }
+.history-actions button:hover { background: var(--button-hover); }
 footer { font-size: 0.85rem; text-align: center; }
 
 .hole-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-top: 1rem; }
@@ -220,7 +223,20 @@ footer { font-size: 0.85rem; text-align: center; }
 }
 .hole-grid legend { font-weight: 650; }
 
+.round-settings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 48rem) {
+  .round-settings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .round-settings label:last-child { grid-column: 1 / -1; }
+}
+
 @media (max-width: 38rem) {
-  .fields label:first-child, .fields label:last-child { grid-column: 1 / -1; }
-  .hole-grid { grid-template-columns: 1fr; }
+  .fields { grid-template-columns: 1fr; }
+  .round-settings { grid-template-columns: 1fr; }
+  .round-settings label:last-child { grid-column: auto; }
 }

@@ -36,8 +36,11 @@
         <div class="fields">
           <label>Round date <input name="date" type="date" required></label>
           <label>Round time <input name="time" type="time" required></label>
+        </div>
+        <div class="round-settings">
           <label>Number of holes <input name="holeCount" type="number" inputmode="numeric" min="1" max="18" step="1" value="9" required></label>
           <label>Total putts per hole <input name="puttsPerHole" type="number" inputmode="numeric" min="0" step="1" value="2" aria-describedby="putts-per-hole-help" required></label>
+          <label>Putt distance <input name="distance" type="number" inputmode="decimal" min="0" step="0.1" value="20" aria-label="Putt distance in feet" required></label>
         </div>
         <div id="holes" class="hole-grid"></div>
         <p id="scorecard-status" class="form-status" role="status"></p>

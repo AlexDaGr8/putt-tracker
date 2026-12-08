@@ -1,7 +1,7 @@
 'use strict';
 
 const cachePrefix = `putt-tracker:${self.registration.scope}:`;
-const cacheName = `${cachePrefix}v12`;
+const cacheName = `${cachePrefix}v13`;
 const appFiles = [
   'index.html',
   'round.html',
@@ -42,7 +42,15 @@ self.addEventListener('fetch', (event) => {
   const cacheURL = request.mode === 'navigate' && url.href === scope ? homeURL : url.href;
   if (!appURLs.has(cacheURL)) return;
 
-  event.respondWith(caches.open(cacheName).then(async (cache) => (
-    await cache.match(cacheURL) ?? fetch(request)
-  )));
+  event.respondWith(caches.open(cacheName).then(async (cache) => {
+    try {
+      const response = await fetch(request, { cache: 'no-store' });
+      if (response.ok) await cache.put(cacheURL, response.clone());
+      return response;
+    } catch (error) {
+      const cached = await cache.match(cacheURL);
+      if (cached) return cached;
+      throw error;
+    }
+  }));
 });

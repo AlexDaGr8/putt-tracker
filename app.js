@@ -32,9 +32,10 @@ function loadRound(round) {
   if (round && !Object.hasOwn(round, 'total') && isCount(round.made) && isCount(round.missed)) {
     round = { date: round.date, total: round.made + round.missed, made: round.made };
   }
+  if (round && round.distance === undefined) round = { ...round, distance: 20 };
   if (!isRound(round)) throw new Error('Invalid saved round');
   if (Object.hasOwn(round, 'holes')) {
-    const scored = scoreRound(round.date, round.holes, round.time);
+    const scored = scoreRound(round.date, round.holes, round.time, round.distance);
     if (scored.total !== round.total || scored.made !== round.made) throw new Error('Invalid saved scorecard totals');
   }
   return round;
@@ -215,6 +216,10 @@ function renderHistory() {
     }
     const counts = document.createElement('p');
     counts.textContent = `${numberFormat.format(round.made)} made (${formatMadePercent(round.made, round.total)})`;
+    if (typeof round.distance === 'number') {
+
+      counts.textContent += ` from ${numberFormat.format(round.distance)} ft`;
+    }
     details.append(date, counts);
     if (round.holes) {
       const scorecard = document.createElement('details');
@@ -230,6 +235,21 @@ function renderHistory() {
       details.append(scorecard);
     }
 
+    const actions = document.createElement('div');
+    actions.className = 'history-actions';
+
+    const edit = document.createElement('a');
+    edit.className = 'button-link';
+    edit.textContent = 'Edit';
+    edit.setAttribute('aria-label', `Edit round on ${date.textContent}: ${counts.textContent}`);
+    const editableRound = round.holes
+      ? round
+      : { ...round, holes: [{ total: round.total, made: round.made }] };
+    const url = new URL('round.html', location.href);
+    url.searchParams.set('edit', String(index));
+    url.searchParams.set('round', JSON.stringify(editableRound));
+    edit.href = url.href;
+
     const remove = document.createElement('button');
     remove.type = 'button';
     remove.textContent = 'Remove';
@@ -243,7 +263,8 @@ function renderHistory() {
         showStatus('Round removed.');
       }
     });
-    item.append(details, remove);
+    actions.append(edit, remove);
+    item.append(details, actions);
     return item;
   }));
   empty.hidden = rounds.length > 0;
@@ -266,18 +287,29 @@ function saveFinishedRound() {
   const prefix = '#round=';
   if (!location.hash.startsWith(prefix) || !roundsAvailable) return;
   let round;
+  let scorecard;
   try {
-    const scorecard = JSON.parse(decodeURIComponent(location.hash.slice(prefix.length)));
-    round = scoreRound(scorecard.date, scorecard.holes, scorecard.time);
+    scorecard = JSON.parse(decodeURIComponent(location.hash.slice(prefix.length)));
+    round = scoreRound(scorecard.date, scorecard.holes, scorecard.time, scorecard.distance);
     if (round.date > dateKey(new Date())) throw new Error('The round date must be today or earlier');
   } catch (error) {
     console.error('Could not read completed scorecard:', error);
     showStatus('Could not read the completed scorecard. Return to the round page and try again.', true);
     return;
   }
-  if (saveRounds([...rounds, round])) {
+  const editIndex = Number.isSafeInteger(scorecard.editIndex) ? scorecard.editIndex : null;
+  const isEdit = editIndex !== null && editIndex >= 0 && editIndex < rounds.length;
+  let saved;
+  if (isEdit) {
+    const nextRounds = [...rounds];
+    nextRounds[editIndex] = round;
+    saved = saveRounds(nextRounds);
+  } else {
+    saved = saveRounds([...rounds, round]);
+  }
+  if (saved) {
     window.history.replaceState(null, '', location.href.split('#')[0]);
-    showStatus('Round saved.', false, status, 2000);
+    showStatus(isEdit ? 'Round updated.' : 'Round saved.', false, status, 2000);
   }
 }
 
