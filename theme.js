@@ -1,15 +1,15 @@
 'use strict';
 
 const themeStorageKey = 'putt-tracker-theme';
-const availableThemes = new Set(['light', 'dark', 'system']);
+const availableThemes = new Set(['light', 'dark', 'system', 'neon']);
 const themeRoot = document.documentElement;
-let activeTheme = 'light';
+let activeTheme = 'system';
 
 try {
   const savedTheme = localStorage.getItem(themeStorageKey);
   if (availableThemes.has(savedTheme)) activeTheme = savedTheme;
 } catch {
-  // Keep the light theme when browser storage is unavailable.
+  // Keep the system theme when browser storage is unavailable.
 }
 themeRoot.dataset.theme = activeTheme;
 

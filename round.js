@@ -23,17 +23,29 @@ if (roundDefaults.has('round')) {
   }
 }
 
-if (roundDefaults.has('holes')) {
-  const count = Number(roundDefaults.get('holes'));
-  if (Number.isSafeInteger(count) && count >= 1 && count <= maxHoles) holeCount.value = String(count);
+const roundDefaultsStorageKey = 'putt-tracker-round-defaults';
+
+function getSavedRoundDefaults() {
+  const fallback = { holes: 9, putts: 2, distance: 20 };
+  try {
+    const saved = JSON.parse(localStorage.getItem(roundDefaultsStorageKey));
+    if (!saved) return fallback;
+    return {
+      holes: isCount(saved.holes) && saved.holes >= 1 && saved.holes <= maxHoles ? saved.holes : fallback.holes,
+      putts: isCount(saved.putts) ? saved.putts : fallback.putts,
+      distance: typeof saved.distance === 'number' && saved.distance >= 0 ? saved.distance : fallback.distance,
+    };
+  } catch {
+    return fallback;
+  }
 }
-if (roundDefaults.has('putts')) {
-  const total = Number(roundDefaults.get('putts'));
-  if (isCount(total)) puttsPerHole.value = String(total);
-}
-if (roundDefaults.has('distance')) {
-  const distanceValue = Number(roundDefaults.get('distance'));
-  if (Number.isFinite(distanceValue) && distanceValue >= 0) distance.value = String(distanceValue);
+
+const savedDefaults = getSavedRoundDefaults();
+
+if (!roundDefaults.has('edit')) {
+  if (!roundDefaults.has('holes')) holeCount.value = String(savedDefaults.holes);
+  if (!roundDefaults.has('putts')) puttsPerHole.value = String(savedDefaults.putts);
+  if (!roundDefaults.has('distance')) distance.value = String(savedDefaults.distance);
 }
 
 function updateHoles() {
@@ -124,4 +136,41 @@ scorecard.addEventListener('submit', (event) => {
   const payload = { date, time, holes, distance: distanceValue };
   if (editIndex !== null) payload.editIndex = editIndex;
   location.href = `index.html#round=${encodeURIComponent(JSON.stringify(payload))}`;
+});
+
+function setupRoundDefaultsForm() {
+  const form = document.querySelector('#round-defaults-form');
+  if (!form) return;
+  form.elements.holes.value = String(savedDefaults.holes);
+  form.elements.putts.value = String(savedDefaults.putts);
+  form.elements.distance.value = String(savedDefaults.distance);
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const holes = form.elements.holes.valueAsNumber;
+    const putts = form.elements.putts.valueAsNumber;
+    const distanceValue = form.elements.distance.valueAsNumber;
+    if (!isCount(holes) || holes < 1 || holes > maxHoles || !isCount(putts)
+      || !Number.isFinite(distanceValue) || distanceValue < 0) {
+      document.querySelector('#defaults-status').textContent = 'Enter valid default holes, putts, and distance.';
+      document.querySelector('#defaults-status').setAttribute('data-error', '');
+      return;
+    }
+    try {
+      localStorage.setItem(roundDefaultsStorageKey, JSON.stringify({ holes, putts, distance: distanceValue }));
+      document.querySelector('#defaults-status').removeAttribute('data-error');
+      document.querySelector('#defaults-status').textContent = 'Round defaults saved.';
+    } catch {
+      document.querySelector('#defaults-status').setAttribute('data-error', '');
+      document.querySelector('#defaults-status').textContent = 'Could not save round defaults.';
+    }
+  });
+}
+
+setupRoundDefaultsForm();
+
+document.querySelectorAll('.settings-menu').forEach((menu) => {
+  const summary = menu.querySelector('summary');
+  menu.addEventListener('toggle', () => {
+    summary.setAttribute('aria-label', menu.open ? 'Close settings' : 'Open settings');
+  });
 });

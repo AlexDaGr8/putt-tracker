@@ -35,6 +35,23 @@
   --button-hover: #293a30;
 }
 
+:root[data-theme="neon"] {
+  color-scheme: dark;
+  --page: #090a12;
+  --surface: #121426;
+  --text: #ff69b4;
+  --green: #00f5d4;
+  --green-hover: #00c9ad;
+  --muted: #aab7c8;
+  --border: #3a3f66;
+  --input-border: #00e5ff;
+  --danger: #ff5ea8;
+  --focus: #ffe600;
+  --subtle-surface: #1b1d38;
+  --button-surface: #16192f;
+  --button-hover: #25294a;
+}
+
 @media (prefers-color-scheme: dark) {
   :root[data-theme="system"] {
     color-scheme: dark;
@@ -239,4 +256,114 @@ footer { font-size: 0.85rem; text-align: center; }
   .fields { grid-template-columns: 1fr; }
   .round-settings { grid-template-columns: 1fr; }
   .round-settings label:last-child { grid-column: auto; }
+}
+
+.settings-menu {
+  position: fixed;
+  z-index: 10;
+  top: max(0.75rem, env(safe-area-inset-top));
+  right: max(0.75rem, env(safe-area-inset-right));
+}
+
+.settings-menu summary {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 0.35rem 1rem rgba(0, 0, 0, 0.16);
+  cursor: pointer;
+  list-style: none;
+  font-size: 1.35rem;
+}
+
+.menu-icon {
+  display: grid;
+  width: 1.35rem;
+  height: 1.35rem;
+  align-content: center;
+  gap: 0.28rem;
+}
+
+.menu-icon > span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  background: currentColor;
+  transform-origin: center;
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.settings-menu[open] .menu-icon > span:nth-child(1) {
+  transform: translateY(0.42rem) rotate(45deg);
+}
+
+.settings-menu[open] .menu-icon > span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.settings-menu[open] .menu-icon > span:nth-child(3) {
+  transform: translateY(-0.42rem) rotate(-45deg);
+}
+
+.settings-panel {
+  position: absolute;
+  top: 3.5rem;
+  right: 0;
+  width: min(22rem, calc(100vw - 1.5rem));
+  max-height: calc(100vh - 5rem);
+  overflow-y: auto;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.22);
+}
+
+.settings-panel form {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.settings-panel form > button { margin-top: 0; }
+.settings-panel .theme-picker { width: 100%; margin-top: 0.75rem; }
+.settings-panel .theme-picker select { flex: 1; }
+
+:root[data-theme="neon"] .hero,
+:root[data-theme="neon"] .settings-menu summary {
+  border: 1px solid #00e5ff;
+  box-shadow: 0 0 1rem rgba(0, 229, 255, 0.25);
+}
+
+:root[data-theme="neon"] .hero {
+  color: #000;
+}
+
+:root[data-theme="neon"] .hero p,
+:root[data-theme="neon"] .hero h1,
+:root[data-theme="neon"] .hero-back a {
+  color: #000;
+}
+
+:root[data-theme="neon"] button,
+:root[data-theme="neon"] .button-link {
+  color: #090a12;
+  text-shadow: none;
+}
+
+:root[data-theme="neon"] .history-actions button,
+:root[data-theme="neon"] .history button,
+:root[data-theme="neon"] .calendar button {
+  color: #ffb3d4;
+}
+
+:root[data-theme="neon"] .history-actions .button-link {
+  color: #00e5ff;
 }
