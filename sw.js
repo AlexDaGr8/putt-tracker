@@ -1,7 +1,7 @@
 'use strict';
 
 const cachePrefix = `putt-tracker:${self.registration.scope}:`;
-const cacheName = `${cachePrefix}v24`;
+const cacheName = `${cachePrefix}v25`;
 const appFiles = [
   'index.html',
   'round.html',

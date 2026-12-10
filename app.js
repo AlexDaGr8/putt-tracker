@@ -309,7 +309,7 @@ function saveFinishedRound() {
   }
   if (saved) {
     window.history.replaceState(null, '', location.href.split('#')[0]);
-    showStatus(isEdit ? 'Round updated.' : 'Round saved.', false, status, 2000);
+    showStatus(isEdit ? 'Round updated.' : 'Round saved.', false, statusElem, 2000);
   }
 }
 
