@@ -52,12 +52,7 @@ function showStatus(message, isError = false, element = statusElem, duration = 0
 }
 
 function updateRoundDefaults() {
-  const url = new URL('round.html', location.href);
-  const defaults = loadRoundDefaults();
-  url.searchParams.set('holes', String(defaults.holes));
-  url.searchParams.set('putts', String(defaults.putts));
-  url.searchParams.set('distance', String(defaults.distance));
-  startRound.href = url.href;
+  startRound.href = new URL('round.html', location.href).href;
 }
 
 function formatMadePercent(made, total) {

@@ -43,9 +43,9 @@ function getSavedRoundDefaults() {
 const savedDefaults = getSavedRoundDefaults();
 
 if (!roundDefaults.has('edit')) {
-  if (!roundDefaults.has('holes')) holeCount.value = String(savedDefaults.holes);
-  if (!roundDefaults.has('putts')) puttsPerHole.value = String(savedDefaults.putts);
-  if (!roundDefaults.has('distance')) distance.value = String(savedDefaults.distance);
+  holeCount.value = String(savedDefaults.holes);
+  puttsPerHole.value = String(savedDefaults.putts);
+  distance.value = String(savedDefaults.distance);
 }
 
 function updateHoles() {
@@ -157,6 +157,12 @@ function setupRoundDefaultsForm() {
     }
     try {
       localStorage.setItem(roundDefaultsStorageKey, JSON.stringify({ holes, putts, distance: distanceValue }));
+      if (!roundDefaults.has('edit')) {
+        holeCount.value = String(holes);
+        puttsPerHole.value = String(putts);
+        distance.value = String(distanceValue);
+        updateHoles();
+      }
       document.querySelector('#defaults-status').removeAttribute('data-error');
       document.querySelector('#defaults-status').textContent = 'Round defaults saved.';
     } catch {
